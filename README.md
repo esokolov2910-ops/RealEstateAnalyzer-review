@@ -2,31 +2,45 @@
 
 # 
 
-# Мобильное приложение на Flutter (iOS) с серверной частью на FastAPI для автоматического распознавания и извлечения данных из документов о недвижимости.
+# \## 📌 О проекте
 
 # 
 
-# \## 📌 Описание проекта
+# RealEstateAnalyzer — мобильное приложение на Flutter (Android) с серверной частью для автоматического распознавания документов о недвижимости с использованием OCR.
 
 # 
 
-# Система позволяет загружать сканы договоров купли-продажи, актов и других документов и автоматически извлекать:
+# Проект направлен на автоматизацию извлечения ключевых данных (адрес, площадь, собственник) из договоров и актов.
 
 # 
 
-# \- Адрес объекта недвижимости
-
-# \- Площадь
-
-# \- Собственника
-
-# \- Дату документа
-
-# \- Тип документа
+# ---
 
 # 
 
-# Цель проекта — автоматизация документооборота в сфере недвижимости.
+# \## 👥 Участники команды
+
+# 
+
+# \- Евгений Колесник КИ23-14б — Backend / OCR / CI-CD  
+
+# \- Куклин Даниил КИ23-14б — Mobile / UI  
+
+# 
+
+# ---
+
+# 
+
+# \## 📞 Контактная информация
+
+# 
+
+# \- Email: kuklindal@mail.ru
+
+# \- Telegram: @kuklindanya, @zhek\_20  
+
+# \- GitVerse: https://gitverse.ru/kuklindal/RealEstateAnalyzer
 
 # 
 
@@ -42,19 +56,21 @@
 
 # 
 
-# Flutter (iOS) → REST API (FastAPI) → OCR Engine → PostgreSQL
+# Android (Flutter) → REST API → OCR Engine → PostgreSQL
 
 # 
 
-# Используется Clean Architecture с разделением на слои:
+# Используется Clean Architecture:
 
-# \- Presentation
+# 
 
-# \- Domain
+# \- Presentation Layer
 
-# \- Application
+# \- Domain Layer
 
-# \- Infrastructure
+# \- Application Layer
+
+# \- Infrastructure Layer
 
 # 
 
@@ -72,9 +88,11 @@
 
 # \- Dart
 
-# \- Bloc / Riverpod
+# \- Android SDK
 
-# \- Dio (HTTP)
+# \- Dio
+
+# \- Bloc / Riverpod
 
 # 
 
@@ -85,8 +103,6 @@
 # \- FastAPI
 
 # \- PostgreSQL
-
-# \- SQLAlchemy
 
 # \- Docker
 
@@ -102,15 +118,27 @@
 
 # 
 
-# \## 🚀 Запуск backend
+# \## 🔄 CI/CD
 
 # 
 
-# ```bash
+# В репозитории настроен CI pipeline:
 
-# cd backend
+# \- Проверка backend
 
-# pip install -r requirements.txt
+# \- Проверка Flutter
 
-# uvicorn app.main:app --reload
+# \- Защищённые ветки main и develop
+
+# 
+
+# ---
+
+# 
+
+# \## 🎯 Цель проекта
+
+# 
+
+# Разработать мобильное приложение, которое сокращает время обработки документов о недвижимости минимум на 50%.
 
