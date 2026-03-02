@@ -25,14 +25,15 @@
 ## 🏗 Архитектура проекта
 
 Проект реализован по модульной клиент-серверной архитектуре:
-RealEstateAnalyzer/
 
-backend/ # Серверная часть (Python, OCR, API)
-mobile/ # Flutter Android приложение
-docs/ # Документация проекта
-.gitverse/ # CI/CD pipeline
-README.md
-CHANGELOG.md
+RealEstateAnalyzer/
+│
+├── backend/ # Серверная часть (Python, OCR, API)
+├── mobile/ # Flutter Android приложение
+├── docs/ # Документация проекта
+├── .gitverse/ # CI/CD pipeline
+├── README.md
+└── CHANGELOG.md
 
 
 ---
@@ -99,17 +100,27 @@ cd mobile
 flutter pub get
 flutter run
 
-📂 Структура веток
+```
+
+## 📂 Структура веток
+
 main
   ↑
 develop
   ↑
 feature/*
 
-👥 Команда проекта
+---
+## 👥 Команда проекта
+
 Евгений Колесник — OCR / CI-CD
 Даниил Куклин — Mobile / Backend
 
-📞 Контактная информация
+---
+
+##📞 Контактная информация
+
 📧 Email: kuklindal@mail.ru
 💬 Telegram: @kuklindanya
+
+---
