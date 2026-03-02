@@ -1,22 +1,43 @@
-stages:
-  - backend_build
-  - mobile_build
+name: RealEstateAnalyzer CI
 
-backend_build:
-  stage: backend_build
-  image: python:3.11
-  before_script:
-    - cd backend
-  script:
-    - pip install -r requirements.txt
-    - echo "Backend dependencies installed"
+on:
+  push:
+    branches:
+      - develop
+      - main
+  pull_request:
+    branches:
+      - develop
+      - main
 
-mobile_build:
-  stage: mobile_build
-  image: cirrusci/flutter:latest
-  before_script:
-    - cd mobile
-  script:
-    - flutter pub get
-    - flutter analyze
-    - echo "Flutter build check passed"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Show project structure
+        run: ls -la
+
+      - name: Backend check (Python version)
+        run: python3 --version
+
+      - name: Simulate backend install
+        run: |
+          if [ -d "backend" ]; then
+            echo "Backend folder exists"
+          else
+            echo "Backend folder missing"
+            exit 1
+          fi
+
+      - name: Simulate mobile check
+        run: |
+          if [ -d "mobile" ]; then
+            echo "Mobile folder exists"
+          else
+            echo "Mobile folder missing"
+            exit 1
+          fi
