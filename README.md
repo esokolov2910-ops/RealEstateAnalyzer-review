@@ -1,144 +1,115 @@
-# \# RealEstateAnalyzer
+# 🏠 RealEstateAnalyzer
 
-# 
+Мобильное приложение на Flutter (Android) с серверной частью для автоматического распознавания документов о недвижимости с использованием OCR.
 
-# \## 📌 О проекте
+---
 
-# 
+## 📌 Описание проекта
 
-# RealEstateAnalyzer — мобильное приложение на Flutter (Android) с серверной частью для автоматического распознавания документов о недвижимости с использованием OCR.
+**RealEstateAnalyzer** предназначен для автоматизации извлечения ключевых данных из договоров и актов недвижимости.
 
-# 
+Система позволяет:
 
-# Проект направлен на автоматизацию извлечения ключевых данных (адрес, площадь, собственник) из договоров и актов.
+- 📄 Загружать документы (PDF / фото)
+- 🔍 Распознавать текст с помощью OCR
+- 📊 Извлекать ключевые данные:
+  - Адрес объекта
+  - Площадь
+  - Собственник
+  - Кадастровый номер
+- 💾 Сохранять результаты в базе данных
+- 📱 Просматривать историю анализа в мобильном приложении
 
-# 
+---
 
-# ---
+## 🏗 Архитектура проекта
 
-# 
+Проект реализован по модульной клиент-серверной архитектуре:
+RealEstateAnalyzer/
+│
+├── backend/ # Серверная часть (Python, OCR, API)
+├── mobile/ # Flutter Android приложение
+├── docs/ # Документация проекта
+├── .gitverse/ # CI/CD pipeline
+├── README.md
+└── CHANGELOG.md
 
-# \## 👥 Участники команды
 
-# 
+---
 
-# \- Евгений Колесник КИ23-14б — Backend / OCR / CI-CD  
+## 🛠 Технологический стек
 
-# \- Куклин Даниил КИ23-14б — Mobile / UI  
+### Backend
+- Python 3.11
+- OCR (Tesseract)
+- REST API
+- PostgreSQL
 
-# 
+### Mobile
+- Flutter
+- Dart
+- HTTP API интеграция
 
-# ---
+### DevOps
+- GitVerse
+- CI/CD Pipeline
+- Branch strategy: main / develop / feature/*
 
-# 
+---
 
-# \## 📞 Контактная информация
+## 🔄 Git Workflow
 
-# 
+- `main` — стабильная версия проекта
+- `develop` — основная ветка разработки
+- `feature/*` — ветки для реализации новых задач
+- Слияние выполняется только через Pull Request
+- Прямой push в `main` запрещён
+- Перед merge обязателен успешный CI
 
-# \- Email: kuklindal@mail.ru
+---
 
-# \- Telegram: @kuklindanya, @zhek\_20  
+## ⚙️ CI/CD
 
-# \- GitVerse: https://gitverse.ru/kuklindal/RealEstateAnalyzer
+Настроен базовый pipeline в GitVerse.
 
-# 
+Pipeline выполняет:
 
-# ---
+- Установку зависимостей backend
+- Проверку Flutter проекта
+- Анализ кода
+- Проверку сборки
 
-# 
+CI автоматически запускается при:
+- push в `develop`
+- создании Pull Request
 
-# \## 🏗 Архитектура
+---
 
-# 
+## 🚀 Как запустить проект локально
 
-# Проект реализован по клиент-серверной архитектуре:
+### Backend
 
-# 
+```bash
+cd backend
+pip install -r requirements.txt
+python main.py
 
-# Android (Flutter) → REST API → OCR Engine → PostgreSQL
+Mobile
+cd mobile
+flutter pub get
+flutter run
 
-# 
-
-# Используется Clean Architecture:
-
-# 
-
-# \- Presentation Layer
-
-# \- Domain Layer
-
-# \- Application Layer
-
-# \- Infrastructure Layer
-
-# 
-
-# ---
-
-# 
-
-# \## 🛠 Технологический стек
-
-# 
-
-# \### Mobile
-
-# \- Flutter 3.x
-
-# \- Dart
-
-# \- Android SDK
-
-# \- Dio
-
-# \- Bloc / Riverpod
-
-# 
-
-# \### Backend
-
-# \- Python 3.11
-
-# \- FastAPI
-
-# \- PostgreSQL
-
-# \- Docker
-
-# 
-
-# \### OCR
-
-# \- Tesseract OCR / PaddleOCR
-
-# 
-
-# ---
-
-# 
-
-# \## 🔄 CI/CD
-
-# 
-
-# В репозитории настроен CI pipeline:
-
-# \- Проверка backend
-
-# \- Проверка Flutter
-
-# \- Защищённые ветки main и develop
-
-# 
-
-# ---
-
-# 
-
-# \## 🎯 Цель проекта
-
-# 
-
-# Разработать мобильное приложение, которое сокращает время обработки документов о недвижимости минимум на 50%.
-
+📂 Структура веток
+main
+  ↑
+develop
+  ↑
+feature/*
+
+👥 Команда проекта
+Евгений Колесник — OCR / CI-CD
+Даниил Куклин — Mobile / Backend
+
+📞 Контактная информация
+📧 Email: kuklindal@mail.ru
+💬 Telegram: @kuklindanya
