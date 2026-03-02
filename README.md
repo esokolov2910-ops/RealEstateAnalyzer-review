@@ -26,13 +26,13 @@
 
 Проект реализован по модульной клиент-серверной архитектуре:
 RealEstateAnalyzer/
-│
-├── backend/ # Серверная часть (Python, OCR, API)
-├── mobile/ # Flutter Android приложение
-├── docs/ # Документация проекта
-├── .gitverse/ # CI/CD pipeline
-├── README.md
-└── CHANGELOG.md
+
+backend/ # Серверная часть (Python, OCR, API)
+mobile/ # Flutter Android приложение
+docs/ # Документация проекта
+.gitverse/ # CI/CD pipeline
+README.md
+CHANGELOG.md
 
 
 ---
