@@ -17,7 +17,7 @@ mobile/.flutter-plugins-dependencies
 mobile/.pub-cache/
 mobile/ios/Flutter/Flutter.framework
 mobile/ios/Flutter/App.framework
-
+mobile/pubspec.lock
 # ================= IDE =================
 .idea/
 .vscode/
@@ -28,3 +28,8 @@ Thumbs.db
 
 # ================= DOCKER =================
 *.log
+# Misc
+*.log
+# Android
+android/.gradle/
+android/local.properties
