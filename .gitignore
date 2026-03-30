@@ -6,7 +6,15 @@ __pycache__/
 .env
 venv/
 .venv/
+.env/
 backend/__pycache__/
+
+# ================= Models =================
+backend/ner_model/
+
+# ================= Data =================
+backend/data/images/
+backend/data/annotations/
 
 # ================= FLUTTER =================
 mobile/.dart_tool/
