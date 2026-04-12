@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../domain/models/document.dart';
+
 class DocumentCard extends StatelessWidget {
   final RealEstateDocument doc;
   final VoidCallback onDelete;
