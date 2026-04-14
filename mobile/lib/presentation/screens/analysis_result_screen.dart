@@ -1,182 +1,172 @@
 import 'package:flutter/material.dart';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
 
-class AnalysisResultScreen extends StatelessWidget {
+class AnalysisResultScreen extends StatefulWidget {
   final Map<String, dynamic> data;
 
-  const AnalysisResultScreen({
-    super.key,
-    required this.data,
-  });
+  const AnalysisResultScreen({super.key, required this.data});
+
+  @override
+  State<AnalysisResultScreen> createState() => _AnalysisResultScreenState();
+}
+
+class _AnalysisResultScreenState extends State<AnalysisResultScreen> {
+  bool isEditing = false;
+
+  late Map<String, dynamic> entities;
+
+  final addressController = TextEditingController();
+  final cadController = TextEditingController();
+  final areaController = TextEditingController();
+  final priceController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    entities = widget.data['entities'] ?? {};
+
+    addressController.text = entities['ADDRESS'] ?? '';
+    cadController.text = entities['CADASTRAL_NUMBER'] ?? '';
+    areaController.text = entities['AREA'] ?? '';
+    priceController.text = entities['PRICE'] ?? '';
+  }
+
+  // 📥 СКАЧАТЬ
+  Future<void> downloadFile() async {
+    final dir = await getApplicationDocumentsDirectory();
+    final file = File('${dir.path}/result.txt');
+
+    final content = '''
+Адрес: ${addressController.text}
+Кадастровый номер: ${cadController.text}
+Площадь: ${areaController.text}
+Стоимость: ${priceController.text}
+''';
+
+    await file.writeAsString(content);
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Файл сохранён: ${file.path}')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final entities = data['entities'] ?? {};
-
     return Scaffold(
       backgroundColor: const Color(0xFF121216),
       appBar: AppBar(
         backgroundColor: const Color(0xFF6B6B6B),
-        elevation: 0,
-        leading: const Icon(Icons.menu, color: Colors.white),
-        title: const Text(
-          'Данные о документе',
-          style: TextStyle(color: Colors.white, fontSize: 20),
-        ),
-        centerTitle: true,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: Icon(Icons.person, color: Colors.white),
-          )
-        ],
+        title: const Text('Данные о документе'),
       ),
-      body: data['entities'] == null
-          ? const Center(
-              child: Text(
-                'Ошибка анализа',
-                style: TextStyle(color: Colors.white),
+      body: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          children: [
+            // 📄 карточка
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: const Color(0xFFBFBFBF),
+                borderRadius: BorderRadius.circular(16),
               ),
-            )
-          : Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
+              child: const Column(
                 children: [
-                  // 📄 Карточка файла
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFBFBFBF),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white70),
-                    ),
-                    child: Column(
-                      children: const [
-                        Icon(Icons.description_outlined, size: 54, color: Colors.white),
-                        SizedBox(height: 12),
-                        Text(
-                          'Документ загружен',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                          ),
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          'Статус: ЗАВЕРШЕНО',
-                          style: TextStyle(color: Colors.white70, fontSize: 14),
-                        ),
-                      ],
-                    ),
-                  ),
+                  Icon(Icons.description, size: 50, color: Colors.white),
+                  SizedBox(height: 10),
+                  Text("Документ загружен", style: TextStyle(color: Colors.white)),
+                ],
+              ),
+            ),
 
-                  const SizedBox(height: 12),
+            const SizedBox(height: 12),
 
-                  // 📊 Данные OCR
-                  Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF121216),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: Colors.white, width: 1.2),
-                      ),
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Center(
-                              child: Text(
-                                'Извлеченные данные',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-
-                            const SizedBox(height: 14),
-
-                            const Text(
-                              'Информация о недвижимости',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-
-                            const SizedBox(height: 12),
-
-                            Text(
-                              'Адрес: ${entities['ADDRESS'] ?? 'не найдено'}',
-                              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.5),
-                            ),
-
-                            const SizedBox(height: 12),
-
-                            Text(
-                              'Кадастровый номер:\n${entities['CADASTRAL_NUMBER'] ?? 'не найдено'}',
-                              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.5),
-                            ),
-
-                            const SizedBox(height: 12),
-
-                            Text(
-                              'Площадь: ${entities['AREA'] ?? 'не найдено'}',
-                              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.5),
-                            ),
-
-                            const SizedBox(height: 12),
-
-                            Text(
-                              'Тип: ${entities['PROPERTY_TYPE'] ?? 'не найдено'}',
-                              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.5),
-                            ),
-
-                            const SizedBox(height: 12),
-
-                            Text(
-                              'Владелец: ${entities['BUYER_NAME'] ?? 'не найдено'}',
-                              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.5),
-                            ),
-
-                            const SizedBox(height: 12),
-
-                            Text(
-                              'Стоимость: ${entities['PRICE'] ?? 'не найдено'}',
-                              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.5),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  // 🔘 Кнопки
-                  Row(
+            // 📊 данные
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.white),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: SingleChildScrollView(
+                  child: Column(
                     children: [
-                      _ActionButton(title: 'редактировать'),
-                      _ActionButton(title: 'скачать'),
-                      _ActionButton(title: 'заново'),
+                      buildField("Адрес", addressController),
+                      buildField("Кадастровый номер", cadController),
+                      buildField("Площадь", areaController),
+                      buildField("Стоимость", priceController),
                     ],
                   ),
-                ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            // 🔘 кнопки
+            Row(
+              children: [
+                _ActionButton(
+                  title: isEditing ? "сохранить" : "изменить",
+                  onTap: () {
+                    setState(() {
+                      isEditing = !isEditing;
+                    });
+                  },
+                ),
+                _ActionButton(
+                  title: "скачать",
+                  onTap: downloadFile,
+                ),
+                _ActionButton(
+                  title: "заново",
+                  onTap: () {
+                    Navigator.pushReplacementNamed(context, '/upload');
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildField(String label, TextEditingController controller) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: isEditing
+          ? TextField(
+              controller: controller,
+              style: const TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                labelText: label,
+                labelStyle: const TextStyle(color: Colors.white70),
+                enabledBorder: const UnderlineInputBorder(
+                  borderSide: BorderSide(color: Colors.white),
+                ),
+              ),
+            )
+          : Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "$label: ${controller.text.isEmpty ? 'не найдено' : controller.text}",
+                style: const TextStyle(color: Colors.white),
               ),
             ),
     );
   }
 }
 
+// 🔘 кнопка
 class _ActionButton extends StatelessWidget {
   final String title;
+  final VoidCallback onTap;
 
-  const _ActionButton({required this.title});
+  const _ActionButton({required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -184,19 +174,14 @@ class _ActionButton extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 4),
         child: OutlinedButton(
-          onPressed: () {},
+          onPressed: onTap,
           style: OutlinedButton.styleFrom(
             side: const BorderSide(color: Colors.white),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
             ),
-            padding: const EdgeInsets.symmetric(vertical: 14),
           ),
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
-          ),
+          child: Text(title, style: const TextStyle(color: Colors.white)),
         ),
       ),
     );

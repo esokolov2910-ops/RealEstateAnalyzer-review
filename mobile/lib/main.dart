@@ -23,6 +23,10 @@ class MyApp extends StatelessWidget {
       home: LoginScreen(),
       // home: const UploadScreen(),
       // home: const AnalysisResultScreen(),
+      routes: {
+      '/upload': (context) => UploadScreen(),
+    }
     );
+    
   }
 }
