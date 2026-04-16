@@ -3,23 +3,38 @@ import 'analysis_result_screen.dart';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import '../../data/ocr_repository.dart';
-
+import 'package:mobile/presentation/widgets/app_drawer.dart';
 class UploadScreen extends StatelessWidget {
   const UploadScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: const AppDrawer(current: DrawerSection.upload),
+      
       backgroundColor: const Color(0xFF121216),
       appBar: AppBar(
+        
         backgroundColor: const Color(0xFF6B6B6B),
         elevation: 0,
-        leading: const Icon(Icons.menu, color: Colors.white),
+        leading: Builder(
+          builder: (context) => IconButton(
+            icon: const Icon(Icons.menu, color: Colors.white),
+            onPressed: () {
+              if (Scaffold.of(context).isDrawerOpen) {
+                Navigator.pop(context);
+              } else {
+                Scaffold.of(context).openDrawer();
+              }
+            }
+          ),
+        ),
         title: const Text(
           'Загрузка документов',
           style: TextStyle(color: Colors.white, fontSize: 20),
         ),
         centerTitle: true,
+        
         actions: const [
           Padding(
             padding: EdgeInsets.only(right: 16),

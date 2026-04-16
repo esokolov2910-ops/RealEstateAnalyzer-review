@@ -1,8 +1,19 @@
 import 'package:flutter/material.dart';
-import 'upload_screen.dart';
-
-class LoginScreen extends StatelessWidget {
+import 'registration_screen.dart';
+import 'package:mobile/data/auth_service.dart';
+import 'package:mobile/presentation/screens/dashboard_screen.dart';
+final emailController = TextEditingController();
+final passwordController = TextEditingController();
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+class _LoginScreenState extends State<LoginScreen> {
+
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +46,7 @@ class LoginScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 28),
                     TextField(
+                      controller: emailController,
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         hintText: 'Email:',
@@ -54,6 +66,7 @@ class LoginScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     TextField(
+                      controller: passwordController,
                       obscureText: true,
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
@@ -73,11 +86,22 @@ class LoginScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Register / Sign up',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 13,
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const RegistrationScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        'Register / Sign up',
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 13,
+                          decoration: TextDecoration.underline, // 👈 чтобы было как ссылка
+                        ),
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -85,12 +109,23 @@ class LoginScreen extends StatelessWidget {
                       width: 120,
                       height: 44,
                       child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                           context,
-                           MaterialPageRoute(builder: (_) => const UploadScreen()),
-                          );
-                        }, 
+                        onPressed: () async {
+                          try {
+                            await AuthService().login(
+                              email: emailController.text.trim(),
+                              password: passwordController.text.trim(),
+                            );
+
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (_) => const DashboardScreen()),
+                            );
+                          } catch (e) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(e.toString())),
+                            );
+                          }
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF6F6F72),
                           shape: RoundedRectangleBorder(
@@ -112,4 +147,10 @@ class LoginScreen extends StatelessWidget {
       ),
     );
   }
+  @override
+void dispose() {
+  emailController.dispose();
+  passwordController.dispose();
+  super.dispose();
+}
 }

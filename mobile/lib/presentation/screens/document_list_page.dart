@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:mobile/providers/document_provider.dart';
+import 'package:mobile/presentation/widgets/app_drawer.dart';
+import 'dart:async';
 
-import '../../domain/models/document.dart';
-import '../../data/repository_impl/document_repository_impl.dart';
-import '../../data/datasources/document_local_data_source.dart';
-import '../../core/database/database_helper.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:io';
-import '../../data/ocr_repository.dart';
-import 'document_card.dart';
 class DocumentListPage extends StatefulWidget {
   const DocumentListPage({super.key});
 
@@ -16,175 +12,215 @@ class DocumentListPage extends StatefulWidget {
 }
 
 class _DocumentListPageState extends State<DocumentListPage> {
-  late final DocumentRepositoryImpl repository;
-
-  List<RealEstateDocument> documents = [];
-  bool isLoading = true;
+  Timer? _debounce;
 
   @override
   void initState() {
     super.initState();
 
-    repository = DocumentRepositoryImpl(
-      dataSource: DocumentLocalDataSource(
-        databaseHelper: DatabaseHelper.instance,
-      ),
-    );
-
-    loadDocuments();
+    Future.microtask(() =>
+        Provider.of<DocumentProvider>(context, listen: false).loadDocuments());
   }
 
-  Future<void> loadDocuments() async {
-    final result = await repository.getDocuments();
-
-    setState(() {
-      documents = result;
-      isLoading = false;
-    });
+  String mapStatus(String status) {
+    switch (status) {
+      case 'done':
+        return 'Завершено';
+      case 'risk_found':
+        return 'Обнаружен риск';
+      case 'processing':
+        return 'В обработке';
+      default:
+        return status;
+    }
   }
 
-  Future<void> addDocumentFromOCR(Map<String, dynamic> ocrData) async {
-    final newDoc = RealEstateDocument(
-      title: 'Документ',
-
-      address: ocrData['ADDRESS'] ?? '',
-
-      // 🔥 ВАЖНО
-      ownerName: ocrData['BUYER_NAME'] ?? '',
-
-      // 🔥 ВАЖНО
-      area: double.tryParse(ocrData['AREA'] ?? '0') ?? 0,
-
-      cadastralNumber: extractCadastral(ocrData['ADDRESS'] ?? ''),
-
-      createdAt: DateTime.now(),
-    );
-
-    await repository.addDocument(newDoc);
-    await loadDocuments();
+  Color statusColor(String status) {
+    switch (status) {
+      case 'done':
+        return Colors.black;
+      case 'risk_found':
+        return Colors.red;
+      case 'processing':
+        return Colors.grey;
+      default:
+        return Colors.grey;
+    }
   }
-  String extractCadastral(String text) {
-  final regex = RegExp(r'\d{2}:\d{2}:\d+:\d+');
-  final match = regex.firstMatch(text);
-  return match?.group(0) ?? '';
-}
-  Future<void> deleteDocument(int id) async {
-    await repository.deleteDocument(id);
-    await loadDocuments();
-  }
-  Future<void> scanAndAddDocument() async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(source: ImageSource.gallery);
 
-    if (picked == null) return;
-
-    final repoOCR = OcrRepository();
-    final result = await repoOCR.processImage(File(picked.path));
-
-    final entities = result['entities'];
-
-    await addDocumentFromOCR(entities);
-  }
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<DocumentProvider>(context);
+
     return Scaffold(
+      backgroundColor: const Color(0xFF121216),
+      drawer: const AppDrawer(current: DrawerSection.documents),
       appBar: AppBar(
-                title: const Text('Документы'),
-                backgroundColor: Colors.deepPurple,
-              ),
-      body: isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : documents.isEmpty
-              ? const Center(child: Text('Нет документов'))
-              : ListView.builder(
-                  itemCount: documents.length,
-                  itemBuilder: (context, index) {
-                    final doc = documents[index];
-
-                    return Card(
-  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-  shape: RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(16),
-  ),
-  elevation: 6,
-  color: Colors.white,
-  child: Padding(
-    padding: const EdgeInsets.all(16),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-
-        // 🔥 Заголовок
-        Text(
-          doc.title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-
-        const SizedBox(height: 12),
-
-        // 📍 Адрес
-        Row(
-          children: [
-            Icon(Icons.location_on, color: Colors.deepPurple, size: 18),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                doc.address,
-                style: const TextStyle(fontSize: 14),
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 8),
-
-        // 🏠 Кадастровый
-        Row(
-          children: [
-            Icon(Icons.home, color: Colors.deepPurple, size: 18),
-            const SizedBox(width: 8),
-            Text(
-              doc.cadastralNumber,
-              style: const TextStyle(fontSize: 14),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 8),
-
-        // 👤 Владелец
-        Row(
-          children: [
-            Icon(Icons.person, color: Colors.deepPurple, size: 18),
-            const SizedBox(width: 8),
-            Text(doc.ownerName),
-          ],
-        ),
-
-        const SizedBox(height: 12),
-
-        // 🔥 Кнопка удалить
-        Align(
-          alignment: Alignment.centerRight,
-          child: IconButton(
-            icon: const Icon(Icons.delete, color: Colors.red),
-            onPressed: () => deleteDocument(doc.id!),
-          ),
-        ),
-      ],
-    ),
-  ),
-);
-                  },
-                ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: scanAndAddDocument,
-        backgroundColor: Colors.deepPurple,
-        child: const Icon(Icons.add),
+        backgroundColor: const Color(0xFF6F6F72),
+        title: const Text('Документы'),
       ),
+      body: provider.isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : Column(
+              children: [
+                const SizedBox(height: 10),
+
+                // 🔍 ПОИСК
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Container(
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[300],
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: TextField(
+                      onChanged: (value) {
+                        if (_debounce?.isActive ?? false) _debounce!.cancel();
+
+                        _debounce = Timer(const Duration(milliseconds: 500), () {
+                          provider.setSearch(value);
+                        });
+                      },
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.search),
+                        hintText: 'Поиск',
+                        border: InputBorder.none,
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
+                // 📄 ТАБЛИЦА
+                if (provider.documents.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.all(20),
+                    child: Text(
+                      'Нет документов',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  )
+                else
+                  Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF6C6C6C),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Column(
+                        children: [
+                          // HEADER
+                          Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: const BoxDecoration(
+                              border: Border(
+                                bottom: BorderSide(color: Colors.white24),
+                              ),
+                            ),
+                            child: Row(
+                              children: const [
+                                Expanded(flex: 5, child: Text('Название', style: TextStyle(color: Colors.white70))),
+                                Expanded(flex: 2, child: Text('Дата', style: TextStyle(color: Colors.white70))),
+                                Expanded(flex: 3, child: Text('Статус', style: TextStyle(color: Colors.white70))),
+                              ],
+                            ),
+                          ),
+
+                          Expanded(
+                            child: ListView.builder(
+                              itemCount: provider.documents.length,
+                              itemBuilder: (context, index) {
+                                final doc = provider.documents[index];
+
+                                return Container(
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: const BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(color: Colors.white12),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.description, color: Colors.white70, size: 16),
+                                      const SizedBox(width: 6),
+
+                                      Expanded(
+                                        flex: 5,
+                                        child: Text(
+                                          doc['filename'],
+                                          style: const TextStyle(color: Colors.white),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+
+                                      Expanded(
+                                        flex: 2,
+                                        child: Text(
+                                          doc['created_at'],
+                                          style: const TextStyle(color: Colors.white),
+                                        ),
+                                      ),
+
+                                      Expanded(
+                                        flex: 3,
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                          decoration: BoxDecoration(
+                                            color: statusColor(doc['status']),
+                                            borderRadius: BorderRadius.circular(14),
+                                          ),
+                                          child: Text(
+                                            mapStatus(doc['status']),
+                                            style: const TextStyle(color: Colors.white, fontSize: 10),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                // 📊 ПАГИНАЦИЯ
+                Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Показано ${provider.documents.length} из ${provider.total}',
+                        style: const TextStyle(color: Colors.white70),
+                      ),
+                      Row(
+                        children: [
+                          ElevatedButton(
+                            onPressed: provider.offset == 0
+                                ? null
+                                : provider.prevPage,
+                            child: const Text('Назад'),
+                          ),
+                          const SizedBox(width: 8),
+                          ElevatedButton(
+                            onPressed: (provider.offset + provider.limit) >= provider.total
+                                ? null
+                                : provider.nextPage,
+                            child: const Text('Вперёд'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }

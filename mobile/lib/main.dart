@@ -3,9 +3,20 @@ import 'presentation/screens/document_list_page.dart';
 import 'presentation/screens/login_screen.dart';
 import 'presentation/screens/upload_screen.dart';
 import 'presentation/screens/analysis_result_screen.dart';
+import 'package:provider/provider.dart';
+import 'providers/document_provider.dart';
+import 'providers/dashboard_provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => DocumentProvider()),
+        ChangeNotifierProvider(create: (_) => DashboardProvider()),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
