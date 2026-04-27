@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:mobile/services/dashboard_service.dart';
 
 class DashboardProvider extends ChangeNotifier {
-  final DashboardService service = DashboardService();
+  final DashboardService service;
+
+  DashboardProvider({DashboardService? service})
+      : service = service ?? DashboardService();
 
   Map<String, dynamic> stats = {};
   List recentDocs = [];
@@ -17,7 +20,7 @@ class DashboardProvider extends ChangeNotifier {
       stats = await service.getStats();
       recentDocs = await service.getRecentDocuments();
     } catch (e) {
-      print(e);
+      print('DASHBOARD ERROR: $e');
     }
 
     isLoading = false;

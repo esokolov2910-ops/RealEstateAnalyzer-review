@@ -15,11 +15,18 @@ from fastapi import Depends
 from models import Document, User
 from schemas import DocumentResponse, DashboardStatsResponse,OCRResponse
 from sqlalchemy import func
+from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # можно потом сузить
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # загружаем модель
-nlp = spacy.load("ner_model")
+nlp = spacy.load("ru_core_news_sm")
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -270,3 +277,53 @@ def get_documents(
             for doc in documents
         ]
     }
+@app.get("/risks")
+def get_risks(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    documents = db.query(Document).filter(
+        Document.user_id == current_user.id
+    ).all()
+
+    risks = []
+
+    for doc in documents:
+        if not doc.extracted_text:
+            continue
+
+        text = doc.extracted_text.lower()
+
+        # 🔥 правила рисков
+        if "арест" in text or "обременение" in text:
+            risks.append({
+                "title": "Обнаружено обременение",
+                "description": f"Документ: {doc.filename}",
+                "level": "critical"
+            })
+
+        if "задолженность" in text:
+            risks.append({
+                "title": "Обнаружена задолженность",
+                "description": f"Документ: {doc.filename}",
+                "level": "critical"
+            })
+
+        if "не указана площадь" in text or "нет кадастрового номера" in text:
+            risks.append({
+                "title": "Неполные данные",
+                "description": f"Документ: {doc.filename}",
+                "level": "warning"
+            })
+
+    # если рисков нет
+    if not risks:
+        return [
+            {
+                "title": "Рисков не обнаружено",
+                "description": "Все документы проверены",
+                "level": "ok"
+            }
+        ]
+
+    return risks

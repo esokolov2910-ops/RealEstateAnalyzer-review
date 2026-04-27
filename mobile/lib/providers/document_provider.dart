@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:mobile/services/dashboard_service.dart';
 
 class DocumentProvider extends ChangeNotifier {
-  final DashboardService service = DashboardService();
+  final DashboardService service;
+
+  DocumentProvider({DashboardService? service})
+      : service = service ?? DashboardService();
 
   List documents = [];
   int total = 0;
@@ -29,10 +32,10 @@ class DocumentProvider extends ChangeNotifier {
         offset: offset,
       );
 
-      documents = data['items'];
-      total = data['total'];
+      documents = data['items'] ?? [];
+      total = data['total'] ?? 0;
     } catch (e) {
-      print(e);
+      print('LOAD DOCUMENTS ERROR: $e');
     }
 
     isLoading = false;

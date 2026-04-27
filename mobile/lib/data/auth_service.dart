@@ -1,77 +1,53 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mobile/services/api_client.dart';
 
 class AuthService {
-  static const String baseUrl = 'http://10.0.2.2:8000';
+  final ApiClient apiClient;
 
+  AuthService({ApiClient? apiClient})
+      : apiClient = apiClient ?? ApiClient();
+
+  // 🔥 регистрация
   Future<Map<String, dynamic>> register({
     required String name,
     required String email,
     required String password,
   }) async {
-    final response = await http.post(
-      Uri.parse('$baseUrl/auth/register'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
+    return await apiClient.post(
+      '/auth/register',
+      auth: false,
+      body: {
         'name': name,
         'email': email,
         'password': password,
-      }),
+      },
     );
-
-    final data = jsonDecode(response.body);
-
-    if (response.statusCode == 201) {
-      return data;
-    } else {
-      throw Exception(data['detail'] ?? 'Registration failed');
-    }
   }
 
+  // 🔥 логин
   Future<void> login({
     required String email,
     required String password,
   }) async {
-    final response = await http.post(
-      Uri.parse('$baseUrl/auth/login'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
+    final data = await apiClient.post(
+      '/auth/login',
+      auth: false,
+      body: {
         'email': email,
         'password': password,
-      }),
-    );
-
-    final data = jsonDecode(response.body);
-
-    if (response.statusCode == 200) {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('token', data['access_token']);
-    } else {
-      throw Exception(data['detail'] ?? 'Login failed');
-    }
-  }
-
-  Future<Map<String, dynamic>> getMe() async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('token');
-
-    final response = await http.get(
-      Uri.parse('$baseUrl/auth/me'),
-      headers: {
-        'Authorization': 'Bearer $token',
       },
     );
 
-    final data = jsonDecode(response.body);
-
-    if (response.statusCode == 200) {
-      return data;
-    } else {
-      throw Exception(data['detail'] ?? 'Failed to get user');
-    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('token', data['access_token']);
   }
 
+  // 🔥 текущий пользователь
+  Future<Map<String, dynamic>> getMe() async {
+    return await apiClient.get('/auth/me');
+  }
+
+  // 🔥 logout
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('token');

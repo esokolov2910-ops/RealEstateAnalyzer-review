@@ -3,6 +3,9 @@ import 'package:mobile/data/auth_service.dart';
 import 'package:mobile/presentation/screens/upload_screen.dart';
 import 'package:mobile/presentation/screens/dashboard_screen.dart';
 import 'package:mobile/presentation/screens/document_list_page.dart';
+import 'package:mobile/presentation/screens/risks_screen.dart';
+import 'package:mobile/presentation/screens/settings_screen.dart';
+
 class AppDrawer extends StatefulWidget {
   final DrawerSection current;
 
@@ -14,14 +17,15 @@ class AppDrawer extends StatefulWidget {
   @override
   State<AppDrawer> createState() => _AppDrawerState();
 }
+
 enum DrawerSection {
   dashboard,
   upload,
   documents,
-  reports,
   risks,
   settings,
 }
+
 class _AppDrawerState extends State<AppDrawer> {
   String userName = 'Пользователь';
   bool isLoading = true;
@@ -51,7 +55,7 @@ class _AppDrawerState extends State<AppDrawer> {
     required IconData icon,
     required String title,
     required VoidCallback onTap,
-    bool selected = false,
+    required bool selected,
   }) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),
@@ -74,10 +78,12 @@ class _AppDrawerState extends State<AppDrawer> {
     );
   }
 
-  void _showStub(BuildContext context, String title) {
-    Navigator.pop(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$title — пока заглушка')),
+  void _navigate(BuildContext context, Widget page) {
+    Navigator.pop(context); // закрыть drawer
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => page),
     );
   }
 
@@ -100,10 +106,12 @@ class _AppDrawerState extends State<AppDrawer> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+
+                /// 🔥 HEADER
+                Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                    const Text(
                       'RealEstate\nAnalyzer',
                       style: TextStyle(
                         color: Colors.white,
@@ -112,10 +120,18 @@ class _AppDrawerState extends State<AppDrawer> {
                         height: 0.95,
                       ),
                     ),
-                    Icon(Icons.menu, color: Colors.white, size: 32),
+                    IconButton(
+                      icon: const Icon(Icons.menu, color: Colors.white, size: 32),
+                      onPressed: () {
+                        Navigator.pop(context); // закрытие drawer
+                      },
+                    ),
                   ],
                 ),
+
                 const SizedBox(height: 22),
+
+                /// 👤 USER
                 Center(
                   child: Column(
                     children: [
@@ -144,66 +160,58 @@ class _AppDrawerState extends State<AppDrawer> {
                     ],
                   ),
                 ),
+
                 const SizedBox(height: 18),
-                Container(
-                  height: 1,
-                  color: Colors.white24,
-                ),
+
+                Container(height: 1, color: Colors.white24),
+
                 const SizedBox(height: 16),
+
+                /// 📊 DASHBOARD
                 _buildMenuItem(
                   icon: Icons.dashboard_outlined,
                   title: 'Панель управления',
                   selected: widget.current == DrawerSection.dashboard,
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (_) => const DashboardScreen()),
-                    );
-                  },
+                  onTap: () => _navigate(context, const DashboardScreen()),
                 ),
+
+                /// 📥 UPLOAD
                 _buildMenuItem(
                   icon: Icons.download_outlined,
                   title: 'Загрузка документов',
                   selected: widget.current == DrawerSection.upload,
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const UploadScreen()),
-                    );
-                  },
+                  onTap: () => _navigate(context, const UploadScreen()),
                 ),
+
+                /// 📄 DOCUMENTS
                 _buildMenuItem(
                   icon: Icons.description_outlined,
                   title: 'Документы',
                   selected: widget.current == DrawerSection.documents,
-                  onTap: () {
-                    Navigator.pop(context);
+                  onTap: () => _navigate(context, const DocumentListPage()),
+                ),
 
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const DocumentListPage(),
-                      ),
-                    );
-                  },
-                ),
-                _buildMenuItem(
-                  icon: Icons.insert_chart_outlined,
-                  title: 'Отчеты',
-                  onTap: () => _showStub(context, 'Отчеты'),
-                ),
+                /// ⚠️ RISKS
                 _buildMenuItem(
                   icon: Icons.warning_amber_rounded,
                   title: 'Риски',
-                  onTap: () => _showStub(context, 'Риски'),
+                  selected: widget.current == DrawerSection.risks,
+                  onTap: () => _navigate(context, const RisksScreen()),
                 ),
-                _buildMenuItem(
-                  icon: Icons.settings_outlined,
+
+                /// ⚙️ SETTINGS
+               _buildMenuItem(
+                 icon: Icons.settings_outlined,
                   title: 'Настройки',
-                  onTap: () => _showStub(context, 'Настройки'),
-                ),
+                 selected: widget.current == DrawerSection.settings,
+                 onTap: () {
+                 Navigator.pop(context);
+                   Navigator.pushReplacement(
+                    context,
+                     MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                  );
+                },
+               ),
               ],
             ),
           ),
