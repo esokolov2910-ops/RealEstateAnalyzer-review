@@ -15,16 +15,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 📦 Клонируем репозиторий
       - name: Checkout repository
         uses: actions/checkout@v3
 
       - name: Show project structure
         run: ls -la
 
+      # 🐍 Backend check
       - name: Backend check (Python version)
         run: python3 --version
 
-      - name: Simulate backend install
+      - name: Check backend folder
         run: |
           if [ -d "backend" ]; then
             echo "Backend folder exists"
@@ -33,11 +35,52 @@ jobs:
             exit 1
           fi
 
-      - name: Simulate mobile check
+      # 📱 Mobile check
+      - name: Check mobile folder
         run: |
           if [ -d "mobile" ]; then
             echo "Mobile folder exists"
           else
             echo "Mobile folder missing"
+            exit 1
+          fi
+
+      # 🚀 Установка Flutter
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.19.0'
+
+      # 📦 Установка зависимостей
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: mobile
+
+      # ✅ Проверка форматирования
+      - name: Check formatting
+        run: flutter format --set-exit-if-changed .
+        working-directory: mobile
+
+      # ✅ Анализ кода
+      - name: Analyze project
+        run: flutter analyze
+        working-directory: mobile
+
+      # ✅ Тесты + coverage
+      - name: Run tests with coverage
+        run: flutter test --coverage
+        working-directory: mobile
+
+      # 🔥 Проверка покрытия >20%
+      - name: Check coverage
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lcov bc
+
+          COVERAGE=$(lcov --summary mobile/coverage/lcov.info | grep lines | awk '{print $2}' | sed 's/%//')
+          echo "Coverage: $COVERAGE%"
+
+          if (( $(echo "$COVERAGE < 20" | bc -l) )); then
+            echo "❌ Coverage is too low!"
             exit 1
           fi
