@@ -1,0 +1,24 @@
+[33mcommit 6dfdcb8825067b42938014fa5a29a5f6da8d0e99[m
+Author: Daniil Kuklin <kuklidan@fit.cvut.cz>
+Date:   Thu Apr 16 13:45:56 2026 +0700
+
+    feat: add state management with Provider and CI with coverage checks
+
+ delete mode 100644 backend.zip
+ delete mode 100644 mobile/test/widget_test.dart
+
+[33mcommit 21eb61da9a8f554c3a77ed34bc2691101580982b[m[33m ([m[1;31morigin/feature/database[m[33m, [m[1;32mfeature/database[m[33m)[m
+Author: Daniil Kuklin <kuklidan@fit.cvut.cz>
+Date:   Tue Mar 17 13:41:51 2026 +0700
+
+    feat: implement SQLite database, CRUD and UI list
+
+ delete mode 100644 mobile/.gitkeep
+
+[33mcommit 574a5b9cdc650e1dab07c2bcf39afeb965a02901[m[33m ([m[1;31morigin/feature/delete[m[33m, [m[1;32mfeature/delete[m[33m)[m
+Author: Daniil Kuklin <kuklidan@fit.cvut.cz>
+Date:   Mon Mar 2 21:19:17 2026 +0700
+
+    Delete ci
+
+ delete mode 100644 .gitverse-ci.yml

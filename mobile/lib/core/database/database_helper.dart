@@ -50,7 +50,8 @@ class DatabaseHelper {
         cadastral_number TEXT NOT NULL,
         area REAL NOT NULL,
         owner_name TEXT NOT NULL,
-        created_at TEXT NOT NULL
+        created_at TEXT NOT NULL,
+        is_synced INTEGER DEFAULT 1
       )
     ''');
     await db.execute('''

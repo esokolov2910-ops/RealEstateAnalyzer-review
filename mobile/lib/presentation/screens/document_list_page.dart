@@ -3,12 +3,13 @@ import 'package:provider/provider.dart';
 import 'package:mobile/providers/document_provider.dart';
 import 'package:mobile/presentation/widgets/app_drawer.dart';
 import 'dart:async';
-
+import 'package:mobile/data/network/network_info.dart';
 class DocumentListPage extends StatefulWidget {
   const DocumentListPage({super.key});
 
   @override
   State<DocumentListPage> createState() => _DocumentListPageState();
+
 }
 
 class _DocumentListPageState extends State<DocumentListPage> {
@@ -17,11 +18,21 @@ class _DocumentListPageState extends State<DocumentListPage> {
   @override
   void initState() {
     super.initState();
-
+    _checkInternet();
     Future.microtask(() =>
         Provider.of<DocumentProvider>(context, listen: false).loadDocuments());
   }
+  void _checkInternet() async {
+    final hasInternet = await NetworkInfo().isConnected;
 
+    if (!hasInternet && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Нет интернета. Показаны сохранённые документы.'),
+        ),
+      );
+    }
+  }
   String mapStatus(String status) {
     switch (status) {
       case 'done':

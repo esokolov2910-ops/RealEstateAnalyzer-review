@@ -6,6 +6,7 @@ class DocumentModel {
   final double area;
   final String ownerName;
   final String createdAt;
+  final bool isSynced;
 
   DocumentModel({
     this.id,
@@ -15,6 +16,7 @@ class DocumentModel {
     required this.area,
     required this.ownerName,
     required this.createdAt,
+    this.isSynced = true,
   });
 
   Map<String, dynamic> toMap() {
@@ -26,6 +28,7 @@ class DocumentModel {
       'area': area,
       'owner_name': ownerName,
       'created_at': createdAt,
+      'is_synced': isSynced ? 1 : 0,
     };
   }
 
@@ -38,6 +41,7 @@ class DocumentModel {
       area: (map['area'] as num).toDouble(),
       ownerName: map['owner_name'] as String,
       createdAt: map['created_at'] as String,
+      isSynced: map['is_synced'] == 1,
     );
   }
 
@@ -49,6 +53,7 @@ class DocumentModel {
     double? area,
     String? ownerName,
     String? createdAt,
+    bool? isSynced,
   }) {
     return DocumentModel(
       id: id ?? this.id,
@@ -58,6 +63,7 @@ class DocumentModel {
       area: area ?? this.area,
       ownerName: ownerName ?? this.ownerName,
       createdAt: createdAt ?? this.createdAt,
+      isSynced: isSynced ?? this.isSynced,
     );
   }
 }

@@ -77,10 +77,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y lcov bc
 
-          COVERAGE=$(lcov --summary mobile/coverage/lcov.info | grep lines | awk '{print $2}' | sed 's/%//')
+          COVERAGE=$(lcov --summary coverage/lcov.info | grep lines | awk '{print $2}' | sed 's/%//')
           echo "Coverage: $COVERAGE%"
 
           if (( $(echo "$COVERAGE < 20" | bc -l) )); then
             echo "❌ Coverage is too low!"
             exit 1
           fi
+      - name: Generate HTML coverage
+        run: |
+          sudo apt-get install -y lcov
+          genhtml coverage/lcov.info -o coverage/html
+        working-directory: mobile
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v3
+        with:
+          name: coverage-report
+          path: mobile/coverage/html

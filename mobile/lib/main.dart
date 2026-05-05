@@ -8,6 +8,7 @@ import 'providers/document_provider.dart';
 import 'providers/dashboard_provider.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(
     MultiProvider(
       providers: [

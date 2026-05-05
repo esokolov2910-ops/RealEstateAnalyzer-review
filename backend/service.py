@@ -1,7 +1,7 @@
 from ocr import extract_text
 import spacy
 
-nlp = spacy.load("ru_core_news_sm")
+nlp = spacy.load("ner_model")
 
 def process_document(path: str):
     text = extract_text(path)
