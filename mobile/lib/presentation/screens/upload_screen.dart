@@ -4,6 +4,18 @@ import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import '../../data/ocr_repository.dart';
 import 'package:mobile/presentation/widgets/app_drawer.dart';
+import '../../data/repository_impl/document_repository_impl.dart';
+import '../../data/datasources/document_local_data_source.dart';
+import '../../data/network/network_info.dart';
+import '../../core/database/database_helper.dart';
+import '../../domain/models/document.dart';
+final ocrRepository = OcrRepository();
+final documentRepository = DocumentRepositoryImpl(
+  dataSource: DocumentLocalDataSource(
+    databaseHelper: DatabaseHelper.instance,
+  ),
+  networkInfo: NetworkInfo(),
+);
 class UploadScreen extends StatelessWidget {
   const UploadScreen({super.key});
 
@@ -94,56 +106,51 @@ class UploadScreen extends StatelessWidget {
                     // 🚀 КНОПКА С LOADER
                     ElevatedButton(
                       onPressed: () async {
-                        final picker = ImagePicker();
+                          final picker = ImagePicker();
 
-                        final picked = await picker.pickImage(
-                          source: ImageSource.gallery,
-                        );
+                          final pickedFile = await picker.pickImage(
+                            source: ImageSource.gallery,
+                          );
 
-                        if (picked == null) return;
-
-                        final file = File(picked.path);
-                        final repo = OcrRepository();
-
-                        // 🔥 ПОКАЗЫВАЕМ LOADER
-                        showDialog(
-                          context: context,
-                          barrierDismissible: false,
-                          builder: (_) => const Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                        );
-
-                        try {
-                          final result = await repo.processImage(file);
-
-                          Navigator.pop(context); // ❗ закрываем loader
-
-                          if (result['entities'] == null) {
+                          if (pickedFile == null) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Ошибка анализа')),
+                              const SnackBar(content: Text('Файл не выбран')),
                             );
                             return;
                           }
 
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  AnalysisResultScreen(data: result),
-                            ),
-                          );
-                        } catch (e) {
-                          Navigator.pop(context); // ❗ закрываем loader
-                          print(e);
+                          final file = File(pickedFile.path);
 
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Ошибка загрузки документа'),
-                            ),
-                          );
-                        }
-                      },
+                          try {
+                            final result = await ocrRepository.processImage(file);
+
+                            final entities = result['entities'] ?? {};
+
+                            final document = RealEstateDocument(
+                              id: null,
+                              title: result['filename'] ?? 'Документ',
+                              address: entities['ADDRESS'] ?? '',
+                              cadastralNumber: entities['CADASTRAL_NUMBER'] ?? '',
+                              area: double.tryParse(entities['AREA']?.toString() ?? '') ?? 0,
+                              ownerName: entities['OWNER_NAME'] ?? '',
+                              createdAt: DateTime.now(),
+                            );
+
+                            await documentRepository.addDocument(document);
+
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => AnalysisResultScreen(data: result),
+                              ),
+                            );
+
+                          } catch (e) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Ошибка: $e')),
+                            );
+                          }
+                        },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.black,
                         shape: RoundedRectangleBorder(

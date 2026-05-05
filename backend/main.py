@@ -26,7 +26,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 # загружаем модель
-nlp = spacy.load("ru_core_news_sm")
+
+BASE_DIR = os.path.dirname(__file__)
+MODEL_PATH = os.path.join(BASE_DIR, "ner_model")
+
+nlp = spacy.load(MODEL_PATH)
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
