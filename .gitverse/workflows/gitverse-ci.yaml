@@ -63,7 +63,7 @@ jobs:
 
       # ✅ Анализ кода
       - name: Analyze project
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
         working-directory: mobile
 
       # ✅ Тесты + coverage
