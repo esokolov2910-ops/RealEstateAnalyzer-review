@@ -84,6 +84,7 @@ jobs:
             echo "❌ Coverage is too low!"
             exit 1
           fi
+        working-directory: mobile
       - name: Generate HTML coverage
         run: |
           if [ -f coverage/lcov.info ]; then
