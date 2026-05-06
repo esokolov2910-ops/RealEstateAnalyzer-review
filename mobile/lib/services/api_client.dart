@@ -8,17 +8,15 @@ class ApiClient {
   static String get baseUrl =>
       kIsWeb ? 'http://127.0.0.1:8000' : 'http://10.0.2.2:8000';
 
- 
+  Future<Map<String, String>> _headers({bool auth = true}) async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token');
 
- Future<Map<String, String>> _headers({bool auth = true}) async {
-  final prefs = await SharedPreferences.getInstance();
-  final token = prefs.getString('token');
-
-  return {
-    'Content-Type': 'application/json',
-    if (auth && token != null) 'Authorization': 'Bearer $token',
-  };
-}
+    return {
+      'Content-Type': 'application/json',
+      if (auth && token != null) 'Authorization': 'Bearer $token',
+    };
+  }
 
   Future<dynamic> get(
     String path, {

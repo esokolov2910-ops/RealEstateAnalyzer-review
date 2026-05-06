@@ -21,30 +21,30 @@ class _RisksScreenState extends State<RisksScreen> {
   }
 
   Future<void> loadRisks() async {
-  try {
-    final data = await service.getRisks();
+    try {
+      final data = await service.getRisks();
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setState(() {
-      risks = data;
-      isLoading = false;
-    });
-  } catch (e) {
-    print('ERROR LOAD RISKS: $e');
+      setState(() {
+        risks = data;
+        isLoading = false;
+      });
+    } catch (e) {
+      print('ERROR LOAD RISKS: $e');
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setState(() {
-      risks = [];
-      isLoading = false;
-    });
+      setState(() {
+        risks = [];
+        isLoading = false;
+      });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Ошибка загрузки рисков: $e')),
-    );
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Ошибка загрузки рисков: $e')),
+      );
+    }
   }
-}
 
   Color getColor(String level) {
     switch (level) {
@@ -91,17 +91,21 @@ class _RisksScreenState extends State<RisksScreen> {
                   decoration: BoxDecoration(
                     color: Colors.grey[300],
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: getColor(risk['level']), width: 2),
+                    border:
+                        Border.all(color: getColor(risk['level']), width: 2),
                   ),
                   child: Row(
                     children: [
-                      Icon(getIcon(risk['level']), color: getColor(risk['level'])),
+                      Icon(getIcon(risk['level']),
+                          color: getColor(risk['level'])),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(risk['title'], style: const TextStyle(fontWeight: FontWeight.bold)),
+                            Text(risk['title'],
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold)),
                             const SizedBox(height: 6),
                             Text(risk['description']),
                           ],

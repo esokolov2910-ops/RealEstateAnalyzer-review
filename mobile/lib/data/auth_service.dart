@@ -4,8 +4,7 @@ import 'package:mobile/services/api_client.dart';
 class AuthService {
   final ApiClient apiClient;
 
-  AuthService({ApiClient? apiClient})
-      : apiClient = apiClient ?? ApiClient();
+  AuthService({ApiClient? apiClient}) : apiClient = apiClient ?? ApiClient();
 
   // 🔥 регистрация
   Future<Map<String, dynamic>> register({

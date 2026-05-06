@@ -2,17 +2,18 @@ import 'package:flutter/material.dart';
 import 'registration_screen.dart';
 import 'package:mobile/data/auth_service.dart';
 import 'package:mobile/presentation/screens/dashboard_screen.dart';
+
 final emailController = TextEditingController();
 final passwordController = TextEditingController();
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
+
 class _LoginScreenState extends State<LoginScreen> {
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,7 +52,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         hintStyle: const TextStyle(color: Colors.white70),
                         filled: true,
                         fillColor: const Color(0xFF6F6F72),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: const BorderSide(color: Colors.white54),
@@ -72,7 +74,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         hintStyle: const TextStyle(color: Colors.white70),
                         filled: true,
                         fillColor: const Color(0xFF6F6F72),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: const BorderSide(color: Colors.white54),
@@ -98,7 +101,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         style: TextStyle(
                           color: Colors.white70,
                           fontSize: 13,
-                          decoration: TextDecoration.underline, // 👈 чтобы было как ссылка
+                          decoration: TextDecoration
+                              .underline, // 👈 чтобы было как ссылка
                         ),
                       ),
                     ),
@@ -116,7 +120,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             Navigator.pushReplacement(
                               context,
-                              MaterialPageRoute(builder: (_) => const DashboardScreen()),
+                              MaterialPageRoute(
+                                  builder: (_) => const DashboardScreen()),
                             );
                           } catch (e) {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -145,10 +150,11 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
+
   @override
-void dispose() {
-  emailController.dispose();
-  passwordController.dispose();
-  super.dispose();
-}
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 }

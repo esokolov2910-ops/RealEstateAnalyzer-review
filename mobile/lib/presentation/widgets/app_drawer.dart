@@ -106,7 +106,6 @@ class _AppDrawerState extends State<AppDrawer> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 /// 🔥 HEADER
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -121,7 +120,8 @@ class _AppDrawerState extends State<AppDrawer> {
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.menu, color: Colors.white, size: 32),
+                      icon:
+                          const Icon(Icons.menu, color: Colors.white, size: 32),
                       onPressed: () {
                         Navigator.pop(context); // закрытие drawer
                       },
@@ -200,18 +200,18 @@ class _AppDrawerState extends State<AppDrawer> {
                 ),
 
                 /// ⚙️ SETTINGS
-               _buildMenuItem(
-                 icon: Icons.settings_outlined,
+                _buildMenuItem(
+                  icon: Icons.settings_outlined,
                   title: 'Настройки',
-                 selected: widget.current == DrawerSection.settings,
-                 onTap: () {
-                 Navigator.pop(context);
-                   Navigator.pushReplacement(
-                    context,
-                     MaterialPageRoute(builder: (_) => const SettingsScreen()),
-                  );
-                },
-               ),
+                  selected: widget.current == DrawerSection.settings,
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                    );
+                  },
+                ),
               ],
             ),
           ),

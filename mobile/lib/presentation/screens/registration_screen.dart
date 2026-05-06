@@ -45,7 +45,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const SizedBox(height: 40),
-
                 const Text(
                   'Registration',
                   style: TextStyle(
@@ -54,22 +53,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-
                 const SizedBox(height: 30),
-
                 _buildInput(nameController, 'Name'),
                 const SizedBox(height: 15),
-
                 _buildInput(emailController, 'Email'),
                 const SizedBox(height: 15),
-
                 _buildInput(passwordController, 'Password', isPassword: true),
                 const SizedBox(height: 15),
-
-                _buildInput(confirmController, 'Confirm Password', isPassword: true),
-
+                _buildInput(confirmController, 'Confirm Password',
+                    isPassword: true),
                 const SizedBox(height: 30),
-
                 SizedBox(
                   width: 140,
                   height: 45,
@@ -86,7 +79,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                       if (password != confirmPassword) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Passwords do not match')),
+                          const SnackBar(
+                              content: Text('Passwords do not match')),
                         );
                         return;
                       }
@@ -101,7 +95,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         if (!context.mounted) return;
 
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Registration successful')),
+                          const SnackBar(
+                              content: Text('Registration successful')),
                         );
 
                         Navigator.pop(context);
@@ -128,7 +123,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 40),
               ],
             ),

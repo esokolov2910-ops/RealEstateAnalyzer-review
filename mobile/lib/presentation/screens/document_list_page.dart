@@ -4,12 +4,12 @@ import 'package:mobile/providers/document_provider.dart';
 import 'package:mobile/presentation/widgets/app_drawer.dart';
 import 'dart:async';
 import 'package:mobile/data/network/network_info.dart';
+
 class DocumentListPage extends StatefulWidget {
   const DocumentListPage({super.key});
 
   @override
   State<DocumentListPage> createState() => _DocumentListPageState();
-
 }
 
 class _DocumentListPageState extends State<DocumentListPage> {
@@ -22,6 +22,7 @@ class _DocumentListPageState extends State<DocumentListPage> {
     Future.microtask(() =>
         Provider.of<DocumentProvider>(context, listen: false).loadDocuments());
   }
+
   void _checkInternet() async {
     final hasInternet = await NetworkInfo().isConnected;
 
@@ -33,6 +34,7 @@ class _DocumentListPageState extends State<DocumentListPage> {
       );
     }
   }
+
   String mapStatus(String status) {
     switch (status) {
       case 'done':
@@ -89,7 +91,8 @@ class _DocumentListPageState extends State<DocumentListPage> {
                       onChanged: (value) {
                         if (_debounce?.isActive ?? false) _debounce!.cancel();
 
-                        _debounce = Timer(const Duration(milliseconds: 500), () {
+                        _debounce =
+                            Timer(const Duration(milliseconds: 500), () {
                           provider.setSearch(value);
                         });
                       },
@@ -133,9 +136,21 @@ class _DocumentListPageState extends State<DocumentListPage> {
                             ),
                             child: Row(
                               children: const [
-                                Expanded(flex: 5, child: Text('Название', style: TextStyle(color: Colors.white70))),
-                                Expanded(flex: 2, child: Text('Дата', style: TextStyle(color: Colors.white70))),
-                                Expanded(flex: 3, child: Text('Статус', style: TextStyle(color: Colors.white70))),
+                                Expanded(
+                                    flex: 5,
+                                    child: Text('Название',
+                                        style:
+                                            TextStyle(color: Colors.white70))),
+                                Expanded(
+                                    flex: 2,
+                                    child: Text('Дата',
+                                        style:
+                                            TextStyle(color: Colors.white70))),
+                                Expanded(
+                                    flex: 3,
+                                    child: Text('Статус',
+                                        style:
+                                            TextStyle(color: Colors.white70))),
                               ],
                             ),
                           ),
@@ -155,37 +170,41 @@ class _DocumentListPageState extends State<DocumentListPage> {
                                   ),
                                   child: Row(
                                     children: [
-                                      const Icon(Icons.description, color: Colors.white70, size: 16),
+                                      const Icon(Icons.description,
+                                          color: Colors.white70, size: 16),
                                       const SizedBox(width: 6),
-
                                       Expanded(
                                         flex: 5,
                                         child: Text(
                                           doc['filename'],
-                                          style: const TextStyle(color: Colors.white),
+                                          style: const TextStyle(
+                                              color: Colors.white),
                                           overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
-
                                       Expanded(
                                         flex: 2,
                                         child: Text(
                                           doc['created_at'],
-                                          style: const TextStyle(color: Colors.white),
+                                          style: const TextStyle(
+                                              color: Colors.white),
                                         ),
                                       ),
-
                                       Expanded(
                                         flex: 3,
                                         child: Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10, vertical: 4),
                                           decoration: BoxDecoration(
                                             color: statusColor(doc['status']),
-                                            borderRadius: BorderRadius.circular(14),
+                                            borderRadius:
+                                                BorderRadius.circular(14),
                                           ),
                                           child: Text(
                                             mapStatus(doc['status']),
-                                            style: const TextStyle(color: Colors.white, fontSize: 10),
+                                            style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 10),
                                           ),
                                         ),
                                       ),
@@ -213,14 +232,14 @@ class _DocumentListPageState extends State<DocumentListPage> {
                       Row(
                         children: [
                           ElevatedButton(
-                            onPressed: provider.offset == 0
-                                ? null
-                                : provider.prevPage,
+                            onPressed:
+                                provider.offset == 0 ? null : provider.prevPage,
                             child: const Text('Назад'),
                           ),
                           const SizedBox(width: 8),
                           ElevatedButton(
-                            onPressed: (provider.offset + provider.limit) >= provider.total
+                            onPressed: (provider.offset + provider.limit) >=
+                                    provider.total
                                 ? null
                                 : provider.nextPage,
                             child: const Text('Вперёд'),

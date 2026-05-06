@@ -37,6 +37,6 @@ class DashboardService {
 
   // ⚠️ риски (без авторизации)
   Future<List<dynamic>> getRisks() async {
-  return await apiClient.get('/risks'); // БЕЗ auth:false
-}
+    return await apiClient.get('/risks'); // БЕЗ auth:false
+  }
 }

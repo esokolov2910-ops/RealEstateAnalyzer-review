@@ -12,14 +12,12 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-
   @override
   void initState() {
     super.initState();
 
     Future.microtask(() =>
-      Provider.of<DashboardProvider>(context, listen: false).loadDashboard()
-    );
+        Provider.of<DashboardProvider>(context, listen: false).loadDashboard());
   }
 
   @override
@@ -41,11 +39,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-
                     // 📊 СТАТИСТИКА
                     Row(
                       children: [
-                        _statCard('Документы', provider.stats['total_documents']),
+                        _statCard(
+                            'Документы', provider.stats['total_documents']),
                         _statCard('Риски', provider.stats['total_risks']),
                       ],
                     ),
@@ -61,26 +59,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                       child: Column(
                         children: [
-                          const Text('Последние документы', style: TextStyle(color: Colors.white)),
-
+                          const Text('Последние документы',
+                              style: TextStyle(color: Colors.white)),
                           const SizedBox(height: 10),
-
                           ...provider.recentDocs.map((doc) {
                             return Row(
                               children: [
-                                Expanded(child: Text(doc['filename'], style: const TextStyle(color: Colors.white))),
-                                Text(doc['created_at'], style: const TextStyle(color: Colors.white)),
+                                Expanded(
+                                    child: Text(doc['filename'],
+                                        style: const TextStyle(
+                                            color: Colors.white))),
+                                Text(doc['created_at'],
+                                    style:
+                                        const TextStyle(color: Colors.white)),
                               ],
                             );
                           }),
-
                           const SizedBox(height: 10),
-
                           ElevatedButton(
                             onPressed: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(builder: (_) => const DocumentListPage()),
+                                MaterialPageRoute(
+                                    builder: (_) => const DocumentListPage()),
                               );
                             },
                             child: const Text('Все документы'),
@@ -107,7 +108,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: Column(
           children: [
             Text(title, style: const TextStyle(color: Colors.white)),
-            Text('$value', style: const TextStyle(color: Colors.white, fontSize: 22)),
+            Text('$value',
+                style: const TextStyle(color: Colors.white, fontSize: 22)),
           ],
         ),
       ),
