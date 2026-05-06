@@ -86,11 +86,16 @@ jobs:
           fi
       - name: Generate HTML coverage
         run: |
-          sudo apt-get install -y lcov
-          genhtml coverage/lcov.info -o coverage/html
+          if [ -f coverage/lcov.info ]; then
+            sudo apt-get install -y lcov
+            genhtml coverage/lcov.info -o coverage/html
+          else
+            echo "Coverage file not found, skipping HTML generation"
+          fi
         working-directory: mobile
 
       - name: Upload coverage report
+        if: success()
         uses: actions/upload-artifact@v3
         with:
           name: coverage-report
