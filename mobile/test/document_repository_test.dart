@@ -28,12 +28,12 @@ void main() {
     );
   });
 
-  test('Должен возвращать локальные документы при отсутствии интернета',
-      () async {
-    final docs = await repository.getDocuments();
+  test(
+    'Должен возвращать локальные документы при отсутствии интернета',
+    () async {
+      final docs = await repository.getDocuments();
 
-    expect(docs, isNotNull);
-    
+      expect(docs, isNotNull);
     },
     skip: true,
   );
