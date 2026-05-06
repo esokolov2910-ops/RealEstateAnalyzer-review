@@ -9,6 +9,7 @@ import '../../data/datasources/document_local_data_source.dart';
 import '../../data/network/network_info.dart';
 import '../../core/database/database_helper.dart';
 import '../../domain/models/document.dart';
+
 final ocrRepository = OcrRepository();
 final documentRepository = DocumentRepositoryImpl(
   dataSource: DocumentLocalDataSource(
@@ -16,6 +17,7 @@ final documentRepository = DocumentRepositoryImpl(
   ),
   networkInfo: NetworkInfo(),
 );
+
 class UploadScreen extends StatelessWidget {
   const UploadScreen({super.key});
 
@@ -23,30 +25,26 @@ class UploadScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: const AppDrawer(current: DrawerSection.upload),
-      
       backgroundColor: const Color(0xFF121216),
       appBar: AppBar(
-        
         backgroundColor: const Color(0xFF6B6B6B),
         elevation: 0,
         leading: Builder(
           builder: (context) => IconButton(
-            icon: const Icon(Icons.menu, color: Colors.white),
-            onPressed: () {
-              if (Scaffold.of(context).isDrawerOpen) {
-                Navigator.pop(context);
-              } else {
-                Scaffold.of(context).openDrawer();
-              }
-            }
-          ),
+              icon: const Icon(Icons.menu, color: Colors.white),
+              onPressed: () {
+                if (Scaffold.of(context).isDrawerOpen) {
+                  Navigator.pop(context);
+                } else {
+                  Scaffold.of(context).openDrawer();
+                }
+              }),
         ),
         title: const Text(
           'Загрузка документов',
           style: TextStyle(color: Colors.white, fontSize: 20),
         ),
         centerTitle: true,
-        
         actions: const [
           Padding(
             padding: EdgeInsets.only(right: 16),
@@ -79,7 +77,8 @@ class UploadScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 14),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 28, horizontal: 14),
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.black45),
                   borderRadius: BorderRadius.circular(12),
@@ -106,51 +105,53 @@ class UploadScreen extends StatelessWidget {
                     // 🚀 КНОПКА С LOADER
                     ElevatedButton(
                       onPressed: () async {
-                          final picker = ImagePicker();
+                        final picker = ImagePicker();
 
-                          final pickedFile = await picker.pickImage(
-                            source: ImageSource.gallery,
+                        final pickedFile = await picker.pickImage(
+                          source: ImageSource.gallery,
+                        );
+
+                        if (pickedFile == null) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Файл не выбран')),
+                          );
+                          return;
+                        }
+
+                        final file = File(pickedFile.path);
+
+                        try {
+                          final result = await ocrRepository.processImage(file);
+
+                          final entities = result['entities'] ?? {};
+
+                          final document = RealEstateDocument(
+                            id: null,
+                            title: result['filename'] ?? 'Документ',
+                            address: entities['ADDRESS'] ?? '',
+                            cadastralNumber: entities['CADASTRAL_NUMBER'] ?? '',
+                            area: double.tryParse(
+                                    entities['AREA']?.toString() ?? '') ??
+                                0,
+                            ownerName: entities['OWNER_NAME'] ?? '',
+                            createdAt: DateTime.now(),
                           );
 
-                          if (pickedFile == null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Файл не выбран')),
-                            );
-                            return;
-                          }
+                          await documentRepository.addDocument(document);
 
-                          final file = File(pickedFile.path);
-
-                          try {
-                            final result = await ocrRepository.processImage(file);
-
-                            final entities = result['entities'] ?? {};
-
-                            final document = RealEstateDocument(
-                              id: null,
-                              title: result['filename'] ?? 'Документ',
-                              address: entities['ADDRESS'] ?? '',
-                              cadastralNumber: entities['CADASTRAL_NUMBER'] ?? '',
-                              area: double.tryParse(entities['AREA']?.toString() ?? '') ?? 0,
-                              ownerName: entities['OWNER_NAME'] ?? '',
-                              createdAt: DateTime.now(),
-                            );
-
-                            await documentRepository.addDocument(document);
-
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => AnalysisResultScreen(data: result),
-                              ),
-                            );
-
-                          } catch (e) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('Ошибка: $e')),
-                            );
-                          }
-                        },
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  AnalysisResultScreen(data: result),
+                            ),
+                          );
+                        } catch (e) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Ошибка: $e')),
+                          );
+                        }
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.black,
                         shape: RoundedRectangleBorder(

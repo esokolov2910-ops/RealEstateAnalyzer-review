@@ -26,19 +26,17 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'RealEstate Analyzer',
-      theme: ThemeData(
-        fontFamily: 'Roboto',
-        scaffoldBackgroundColor: const Color(0xFF121216),
-      ),
-      home: LoginScreen(),
-      // home: const UploadScreen(),
-      // home: const AnalysisResultScreen(),
-      routes: {
-      '/upload': (context) => UploadScreen(),
-    }
-    );
-    
+        debugShowCheckedModeBanner: false,
+        title: 'RealEstate Analyzer',
+        theme: ThemeData(
+          fontFamily: 'Roboto',
+          scaffoldBackgroundColor: const Color(0xFF121216),
+        ),
+        home: LoginScreen(),
+        // home: const UploadScreen(),
+        // home: const AnalysisResultScreen(),
+        routes: {
+          '/upload': (context) => UploadScreen(),
+        });
   }
 }

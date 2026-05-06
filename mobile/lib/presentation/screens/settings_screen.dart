@@ -65,7 +65,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-
             // 👤 Имя
             TextField(
               controller: controller,
@@ -85,7 +84,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             // 🔔 Уведомления
             SwitchListTile(
-              title: const Text('Уведомления', style: TextStyle(color: Colors.white)),
+              title: const Text('Уведомления',
+                  style: TextStyle(color: Colors.white)),
               value: notifications,
               onChanged: (val) {
                 setState(() {
@@ -96,7 +96,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             // 🌙 Тема
             SwitchListTile(
-              title: const Text('Тёмная тема', style: TextStyle(color: Colors.white)),
+              title: const Text('Тёмная тема',
+                  style: TextStyle(color: Colors.white)),
               value: darkTheme,
               onChanged: (val) {
                 setState(() {

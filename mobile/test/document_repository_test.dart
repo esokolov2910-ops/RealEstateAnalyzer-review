@@ -4,6 +4,7 @@ import 'package:mobile/data/network/network_info.dart';
 import 'package:mobile/data/datasources/document_local_data_source.dart';
 import 'package:mobile/core/database/database_helper.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
 class FakeNetworkInfo extends NetworkInfo {
   final bool connected;
 
@@ -27,7 +28,8 @@ void main() {
     );
   });
 
-  test('Должен возвращать локальные документы при отсутствии интернета', () async {
+  test('Должен возвращать локальные документы при отсутствии интернета',
+      () async {
     final docs = await repository.getDocuments();
 
     expect(docs, isNotNull);

@@ -76,7 +76,8 @@ class _AnalysisResultScreenState extends State<AnalysisResultScreen> {
                 children: [
                   Icon(Icons.description, size: 50, color: Colors.white),
                   SizedBox(height: 10),
-                  Text("Документ загружен", style: TextStyle(color: Colors.white)),
+                  Text("Документ загружен",
+                      style: TextStyle(color: Colors.white)),
                 ],
               ),
             ),
