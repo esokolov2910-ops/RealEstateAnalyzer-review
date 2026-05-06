@@ -17,18 +17,18 @@ void main() {
     expect(doc.area, 50);
   });
   test('Document fields are accessible', () {
-  final doc = RealEstateDocument(
-    id: 1,
-    title: 'Contract',
-    address: 'Moscow',
-    cadastralNumber: '123',
-    area: 45,
-    ownerName: 'Ivan',
-    createdAt: DateTime.now(),
-  );
+    final doc = RealEstateDocument(
+      id: 1,
+      title: 'Contract',
+      address: 'Moscow',
+      cadastralNumber: '123',
+      area: 45,
+      ownerName: 'Ivan',
+      createdAt: DateTime.now(),
+    );
 
-  expect(doc.id, 1);
-  expect(doc.address, 'Moscow');
-  expect(doc.cadastralNumber, '123');
-});
+    expect(doc.id, 1);
+    expect(doc.address, 'Moscow');
+    expect(doc.cadastralNumber, '123');
+  });
 }
