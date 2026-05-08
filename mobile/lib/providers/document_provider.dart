@@ -35,7 +35,7 @@ class DocumentProvider extends ChangeNotifier {
       documents = data['items'] ?? [];
       total = data['total'] ?? 0;
     } catch (e) {
-      print('LOAD DOCUMENTS ERROR: $e');
+      debugPrint('LOAD DOCUMENTS ERROR: $e');
     }
 
     isLoading = false;

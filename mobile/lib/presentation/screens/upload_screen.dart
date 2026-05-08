@@ -18,9 +18,14 @@ final documentRepository = DocumentRepositoryImpl(
   networkInfo: NetworkInfo(),
 );
 
-class UploadScreen extends StatelessWidget {
+class UploadScreen extends StatefulWidget {
   const UploadScreen({super.key});
 
+  @override
+  State<UploadScreen> createState() => _UploadScreenState();
+}
+
+class _UploadScreenState extends State<UploadScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -105,6 +110,9 @@ class UploadScreen extends StatelessWidget {
                     // 🚀 КНОПКА С LOADER
                     ElevatedButton(
                       onPressed: () async {
+                        final navigator = Navigator.of(context);
+                        final messenger = ScaffoldMessenger.of(context);
+
                         final picker = ImagePicker();
 
                         final pickedFile = await picker.pickImage(
@@ -112,7 +120,7 @@ class UploadScreen extends StatelessWidget {
                         );
 
                         if (pickedFile == null) {
-                          ScaffoldMessenger.of(context).showSnackBar(
+                          messenger.showSnackBar(
                             const SnackBar(content: Text('Файл не выбран')),
                           );
                           return;
@@ -131,7 +139,8 @@ class UploadScreen extends StatelessWidget {
                             address: entities['ADDRESS'] ?? '',
                             cadastralNumber: entities['CADASTRAL_NUMBER'] ?? '',
                             area: double.tryParse(
-                                    entities['AREA']?.toString() ?? '') ??
+                                  entities['AREA']?.toString() ?? '',
+                                ) ??
                                 0,
                             ownerName: entities['OWNER_NAME'] ?? '',
                             createdAt: DateTime.now(),
@@ -139,15 +148,14 @@ class UploadScreen extends StatelessWidget {
 
                           await documentRepository.addDocument(document);
 
-                          Navigator.push(
-                            context,
+                          navigator.push(
                             MaterialPageRoute(
                               builder: (_) =>
                                   AnalysisResultScreen(data: result),
                             ),
                           );
                         } catch (e) {
-                          ScaffoldMessenger.of(context).showSnackBar(
+                          messenger.showSnackBar(
                             SnackBar(content: Text('Ошибка: $e')),
                           );
                         }

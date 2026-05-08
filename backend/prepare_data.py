@@ -19,6 +19,7 @@ def clean_text(text):
 
     return text.strip()
 
+
 def normalize_value(label, value):
     value = str(value).lower()
 
@@ -35,6 +36,7 @@ def normalize_value(label, value):
 
     return value.strip()
 
+
 def find_span(text, value, label=None):
     text_clean = clean_text(text)
     value_clean = clean_text(str(value))
@@ -45,6 +47,8 @@ def find_span(text, value, label=None):
         return (start, start + len(value_clean))
 
     return None
+
+
 def convert_dataset(json_path, images_path):
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)

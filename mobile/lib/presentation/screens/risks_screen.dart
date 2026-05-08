@@ -31,7 +31,7 @@ class _RisksScreenState extends State<RisksScreen> {
         isLoading = false;
       });
     } catch (e) {
-      print('ERROR LOAD RISKS: $e');
+      debugPrint('ERROR LOAD RISKS: $e');
 
       if (!mounted) return;
 

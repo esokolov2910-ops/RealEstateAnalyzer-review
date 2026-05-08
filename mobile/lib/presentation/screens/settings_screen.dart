@@ -39,7 +39,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await prefs.setString('name', controller.text);
     await prefs.setBool('notifications', notifications);
     await prefs.setBool('darkTheme', darkTheme);
-
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Настройки сохранены')),
     );
@@ -48,7 +48,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('token');
-
+    if (!mounted) return;
     Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
   }
 

@@ -5,7 +5,11 @@ class DocumentCard extends StatelessWidget {
   final RealEstateDocument doc;
   final VoidCallback onDelete;
 
-  const DocumentCard({required this.doc, required this.onDelete});
+  const DocumentCard({
+    super.key,
+    required this.doc,
+    required this.onDelete,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +18,7 @@ class DocumentCard extends StatelessWidget {
         title: Text(doc.title),
         subtitle: Text(doc.address),
         trailing: IconButton(
-          icon: Icon(Icons.delete),
+          icon: const Icon(Icons.delete),
           onPressed: onDelete,
         ),
       ),

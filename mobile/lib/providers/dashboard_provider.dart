@@ -20,7 +20,7 @@ class DashboardProvider extends ChangeNotifier {
       stats = await service.getStats();
       recentDocs = await service.getRecentDocuments();
     } catch (e) {
-      print('DASHBOARD ERROR: $e');
+      debugPrint('DASHBOARD ERROR: $e');
     }
 
     isLoading = false;
