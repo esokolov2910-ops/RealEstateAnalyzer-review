@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'presentation/screens/document_list_page.dart';
 import 'presentation/screens/login_screen.dart';
 import 'presentation/screens/upload_screen.dart';
-import 'presentation/screens/analysis_result_screen.dart';
 import 'package:provider/provider.dart';
 import 'providers/document_provider.dart';
 import 'providers/dashboard_provider.dart';
@@ -32,11 +30,11 @@ class MyApp extends StatelessWidget {
           fontFamily: 'Roboto',
           scaffoldBackgroundColor: const Color(0xFF121216),
         ),
-        home: LoginScreen(),
+        home: const LoginScreen(),
         // home: const UploadScreen(),
         // home: const AnalysisResultScreen(),
         routes: {
-          '/upload': (context) => UploadScreen(),
+          '/upload': (context) => const UploadScreen(),
         });
   }
 }

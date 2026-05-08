@@ -1,7 +1,6 @@
-from fastapi import FastAPI, UploadFile, File,Depends, HTTPException, status,Query
+from fastapi import FastAPI, UploadFile, File, Depends, HTTPException, status, Query
 import shutil
 import os
-from service import process_document
 from ocr import extract_text
 import spacy
 import json
@@ -11,9 +10,8 @@ from models import User
 from schemas import UserRegister, UserLogin, UserResponse, TokenResponse, MeResponse
 from auth import hash_password, get_user_by_email, authenticate_user, create_access_token, get_current_user
 from datetime import datetime, timedelta
-from fastapi import Depends
-from models import Document, User
-from schemas import DocumentResponse, DashboardStatsResponse,OCRResponse
+from models import Document
+from schemas import OCRResponse
 from sqlalchemy import func
 from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
@@ -36,6 +34,7 @@ UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 Base.metadata.create_all(bind=engine)
+
 
 @app.post("/ocr", response_model=OCRResponse)
 async def process_file(
@@ -110,7 +109,6 @@ async def process_file(
         raise HTTPException(status_code=500, detail=f"OCR processing failed: {str(e)}")
 
 
-
 @app.get("/")
 def root():
     return {"message": "Auth API is running"}
@@ -159,6 +157,7 @@ def login(user_data: UserLogin, db: Session = Depends(get_db)):
 def me(current_user: User = Depends(get_current_user)):
     return current_user
 
+
 @app.get("/documents/recent")
 def get_recent_documents(
     db: Session = Depends(get_db),
@@ -183,6 +182,8 @@ def get_recent_documents(
         })
 
     return result
+
+
 @app.get("/dashboard/stats")
 def get_dashboard_stats(
     db: Session = Depends(get_db),
@@ -209,6 +210,8 @@ def get_dashboard_stats(
         "monthly_analyses": monthly_analyses,
         "total_risks": total_risks,
     }
+
+
 @app.get("/documents/{document_id}")
 def get_document(
     document_id: int,
@@ -232,6 +235,7 @@ def get_document(
         "text": document.extracted_text,
         "entities": json.loads(document.extracted_entities_json) if document.extracted_entities_json else {},
     }
+
 
 @app.get("/documents")
 def get_documents(
@@ -281,6 +285,8 @@ def get_documents(
             for doc in documents
         ]
     }
+
+
 @app.get("/risks")
 def get_risks(
     db: Session = Depends(get_db),

@@ -3,9 +3,6 @@ import 'registration_screen.dart';
 import 'package:mobile/data/auth_service.dart';
 import 'package:mobile/presentation/screens/dashboard_screen.dart';
 
-final emailController = TextEditingController();
-final passwordController = TextEditingController();
-
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -14,6 +11,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -112,19 +111,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       height: 44,
                       child: ElevatedButton(
                         onPressed: () async {
+                          final navigator = Navigator.of(context);
+                          final messenger = ScaffoldMessenger.of(context);
                           try {
                             await AuthService().login(
                               email: emailController.text.trim(),
                               password: passwordController.text.trim(),
                             );
-
-                            Navigator.pushReplacement(
-                              context,
+                            navigator.pushReplacement(
                               MaterialPageRoute(
                                   builder: (_) => const DashboardScreen()),
                             );
                           } catch (e) {
-                            ScaffoldMessenger.of(context).showSnackBar(
+                            messenger.showSnackBar(
                               SnackBar(content: Text(e.toString())),
                             );
                           }

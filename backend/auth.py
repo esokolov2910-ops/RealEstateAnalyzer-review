@@ -42,7 +42,6 @@ def authenticate_user(db: Session, email: str, password: str):
     print("LOGIN PASSWORD:", password)
     if not user:
         return None
-    
     print("HASH FROM DB:", user.hashed_password)
     print("VERIFY RESULT:", verify_password(password, user.hashed_password))
     if not verify_password(password, user.hashed_password):

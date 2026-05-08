@@ -2,6 +2,7 @@ import easyocr
 
 reader = easyocr.Reader(['ru'])
 
+
 def extract_text(image_path: str):
     result = reader.readtext(image_path)
     text = " ".join([r[1] for r in result])

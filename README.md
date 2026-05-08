@@ -33,8 +33,18 @@
 - ├── docs/ # Документация проекта
 - ├── .gitverse/ # CI/CD pipeline
 - ├── README.md
-- └── CHANGELOG.mdпо
+- └── CHANGELOG.md
 
+---
+
+### 🏗 Архитектурный подход
+
+Проект разделён на две независимые части:
+
+- Backend отвечает за OCR, обработку документов и REST API.
+- Mobile приложение отвечает за пользовательский интерфейс и отображение результатов анализа.
+
+Взаимодействие происходит через HTTP REST API.
 
 ---
 
@@ -83,6 +93,20 @@ Pipeline выполняет:
 CI автоматически запускается при:
 - push в `develop`
 - создании Pull Request
+
+---
+
+## 📋 Требования
+
+### Backend
+- Python 3.11+
+- PostgreSQL
+- Tesseract OCR
+
+### Mobile
+- Flutter SDK 3.x
+- Android Studio
+- Android SDK
 
 ---
 

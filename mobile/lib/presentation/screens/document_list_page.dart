@@ -19,8 +19,18 @@ class _DocumentListPageState extends State<DocumentListPage> {
   void initState() {
     super.initState();
     _checkInternet();
-    Future.microtask(() =>
-        Provider.of<DocumentProvider>(context, listen: false).loadDocuments());
+    _loadDocuments();
+  }
+
+  Future<void> _loadDocuments() async {
+    await Future.delayed(Duration.zero);
+
+    if (!mounted) return;
+
+    Provider.of<DocumentProvider>(
+      context,
+      listen: false,
+    ).loadDocuments();
   }
 
   void _checkInternet() async {
@@ -134,8 +144,8 @@ class _DocumentListPageState extends State<DocumentListPage> {
                                 bottom: BorderSide(color: Colors.white24),
                               ),
                             ),
-                            child: Row(
-                              children: const [
+                            child: const Row(
+                              children: [
                                 Expanded(
                                     flex: 5,
                                     child: Text('Название',

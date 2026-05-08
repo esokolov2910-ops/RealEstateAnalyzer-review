@@ -73,9 +73,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       final password = passwordController.text.trim();
                       final confirmPassword = confirmController.text.trim();
 
-                      print('NAME: "$name"');
-                      print('EMAIL: "$email"');
-                      print('PASSWORD LENGTH: ${password.length}');
+                      debugPrint('NAME: "$name"');
+                      debugPrint('EMAIL: "$email"');
+                      debugPrint('PASSWORD LENGTH: ${password.length}');
 
                       if (password != confirmPassword) {
                         ScaffoldMessenger.of(context).showSnackBar(

@@ -15,9 +15,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
+    _loadData();
+  }
 
-    Future.microtask(() =>
-        Provider.of<DashboardProvider>(context, listen: false).loadDashboard());
+  Future<void> _loadData() async {
+    await Future.delayed(Duration.zero);
+
+    if (!mounted) return;
+
+    Provider.of<DashboardProvider>(
+      context,
+      listen: false,
+    ).loadDashboard();
   }
 
   @override

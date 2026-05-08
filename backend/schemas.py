@@ -1,6 +1,7 @@
 from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 
+
 class UserRegister(BaseModel):
     name: str = Field(..., min_length=2, max_length=100)
     email: EmailStr
@@ -33,6 +34,8 @@ class MeResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
 class DocumentResponse(BaseModel):
     id: int
     filename: str
@@ -50,6 +53,7 @@ class DashboardStatsResponse(BaseModel):
     total_documents: int
     monthly_analyses: int
     total_risks: int
+
 
 class OCRResponse(BaseModel):
     id: int

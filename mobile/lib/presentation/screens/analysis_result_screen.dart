@@ -46,7 +46,7 @@ class _AnalysisResultScreenState extends State<AnalysisResultScreen> {
 ''';
 
     await file.writeAsString(content);
-
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Файл сохранён: ${file.path}')),
     );
