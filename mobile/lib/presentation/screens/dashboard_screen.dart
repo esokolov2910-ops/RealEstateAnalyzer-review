@@ -15,18 +15,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
-    _loadData();
-  }
 
-  Future<void> _loadData() async {
-    await Future.delayed(Duration.zero);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
 
-    if (!mounted) return;
-
-    Provider.of<DashboardProvider>(
-      context,
-      listen: false,
-    ).loadDashboard();
+      Provider.of<DashboardProvider>(
+        context,
+        listen: false,
+      ).loadDashboard();
+    });
   }
 
   @override
